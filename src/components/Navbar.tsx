@@ -3,7 +3,10 @@ import { APP_CONFIG } from '../constants';
 import Button from './Button';
 import { FaWhatsapp } from 'react-icons/fa';
 import Logo from '../assets/logonavbar.png';
+import { useNavigate } from 'react-router-dom';
+
 const Navbar: React.FC = () => {
+  const navigate = useNavigate();
   return (
     <nav className="relative w-full overflow-hidden" style={{ background: '#1a0a08' }}>
       <div
@@ -20,32 +23,33 @@ const Navbar: React.FC = () => {
         <div className="mx-8 flex-shrink-0" style={{ width: 1, height: 20, background: 'rgba(255,255,255,0.12)' }} />
         <div className="hidden md:flex flex-1 items-center">
           {APP_CONFIG.NAV_ITEMS.MAIN_MENU.map((item) => (
-            <a
+            <Button
               key={item.id}
-              href={item.path}
-              className="group relative flex items-center"
-              style={{ height: 64, padding: '0 1.25rem', textDecoration: 'none' }}
+              variant="ghost"
+              onClick={() => navigate(item.path)}
             >
-              <span
-                className="text-xs font-normal tracking-widest transition-colors duration-200"
-                style={{ color: 'rgba(245,237,232,0.6)', letterSpacing: '0.04em', fontSize: 13 }}
-                onMouseEnter={e => (e.currentTarget.style.color = '#f5ede8')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(245,237,232,0.6)')}
-              >
-                {item.title}
-              </span>
-              <span
-                className="absolute bottom-0 left-5 right-5 origin-left scale-x-0 transition-transform duration-[250ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-x-100"
-                style={{ height: 2, background: '#c0392b' }}
-              />
-            </a>
+              {item.title}
+            </Button>
           ))}
         </div>
         <div className="ml-auto flex flex-shrink-0 items-center gap-3">
-          <Button variant="ghost">Bilgi Bankası</Button>
-          <Button variant="ghost">Sıkça Sorulan Sorular</Button>
-          <Button variant="primary" className="flex items-center gap-2">
-            <FaWhatsapp size={18} /> {/* İkon boyutu yazıya uygun şekilde 18px yapıldı */}
+           {APP_CONFIG.NAV_ITEMS.MAIN_MENU2.map((item) => (
+            <Button
+              key={item.id}
+              variant="ghost"
+              onClick={() => navigate(item.path)}
+            >
+              {item.title}
+            </Button>
+          ))}
+
+          {/* Whatsapp dış link olduğu için window.open kullanıyoruz */}
+          <Button
+            variant="primary"
+            className="flex items-center gap-2"
+            onClick={() => window.open('https://wa.me/905532845411', '_blank', 'noopener,noreferrer')}
+          >
+            <FaWhatsapp size={18} />
             Whatsapp İletişim Hattı
           </Button>
         </div>
