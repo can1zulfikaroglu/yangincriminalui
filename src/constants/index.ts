@@ -1,5 +1,3 @@
-
-
 interface NavItem {
   id: number;
   title: string;
@@ -17,6 +15,15 @@ interface FAQData {
   answer: string;
 }
 
+interface KnowledgeBaseItem {
+  id: string;
+  title: string;
+  description: string;
+  content: string;
+  imageUrl ?: string;
+  slug ?: string;
+}
+
 export const APP_CONFIG = {
   GLOBAL: {
     TITLE: 'Yangın Kriminal',
@@ -24,19 +31,22 @@ export const APP_CONFIG = {
   },
 
   HOME_PAGE_TEXT: {
-    HERO_TITLE: 'Yangın Kriminal Analizinde ',
+    HERO_TITLE: 'Yangın ve Deprem Kriminal İncelemesinde',
     HERO_TITLE1: 'Biz Kimiz?',
     HERO_TITLE2: 'Güvenilir Çözüm Ortağınız',
-    HERO_SUBTITLE: 'Modern teknoloji ve uzman kadromuzla, yangınların çıkış nedenlerini aydınlatıyor, kriminal süreçlerde kesin ve hızlı raporlama sağlıyoruz.',
+    HERO_SUBTITLE: 'Modern teknolojimiz ve uzman kadromuzla; yangın kökenlerini aydınlatıyor, yapıların deprem dayanıklılığını analiz ediyor ve acil durum süreçlerini yönetiyoruz. Kriminal incelemelerde sunduğumuz kesin ve hızlı raporlama çözümleriyle, teknik veriyi adaletin hizmetine sunuyoruz.',
     SERVİCE_AREAS_TİTLE: 'Hizmet Alanlarımız',
   },
 
   NAV_ITEMS: {
     MAIN_MENU: [
       { id: 1, title: 'Ana Sayfa', path: '/' },
-      { id: 2, title: 'Vaka Analizi', path: '/vaka-analizi' },
-      { id: 4, title: 'İstatistikler', path: '/istatistikler' },
-      { id: 5, title: 'İletişim', path: '/iletisim' },
+      { id: 2, title: 'Kriminal İncelemeler', path: '/kriminal-incelemeler' },
+      { id: 4, title: 'Kriminal Laboratuvar İncelemeleri', path: '/istatistikler' },
+      { id: 5, title: 'Deprem Afet Yönetimi', path: '/deprem-afet-yonetimi' },
+      { id: 6, title: 'Vaka Analizi', path: '/vaka-analizi' },
+      { id: 7, title: 'İletişim', path: '/iletisim' },
+
     ] as NavItem[],
 
     MAIN_MENU2: [
@@ -48,7 +58,7 @@ export const APP_CONFIG = {
 
   MY_SERVICES: {
     SERVICES_LIST: [
-      { id: 1, title: "Yangın Mahalli Analizi", desc: "Yangın sonrası olay yerinde teknik inceleme, yanma paternlerinin değerlendirilmesi ve ilk bulguların kriminal açıdan yorumlanması." },
+      { id: 1, title: "Yangın Mahali Analizi", desc: "Yangın sonrası olay yerinde teknik inceleme, yanma paternlerinin değerlendirilmesi ve ilk bulguların kriminal açıdan yorumlanması." },
       { id: 2, title: "Elektrik Kaynaklı Yangın Analizi", desc: "Elektrik tesisatı, kısa devre, ark oluşumu ve ekipman kaynaklı yangın ihtimallerinin teknik ve mühendislik esaslarına göre incelenmesi." },
       { id: 3, title: "Kimyasal Yangın ve Yanıcı Madde Analizi", desc: "Petrol türevleri, solventler, gazlar ve diğer yanıcı/reaktif kimyasalların yangın üzerindeki etkilerinin değerlendirilmesi." },
       { id: 4, title: "Hızlandırıcı (Accelerant) Kullanım Analizi", desc: "Yangında benzin, tiner vb. uçucu maddelerin kullanılıp kullanılmadığının hem sahada hem de laboratuvar verileriyle değerlendirilmesi." },
@@ -108,7 +118,7 @@ export const APP_CONFIG = {
       id: 3,
       icon: "✉️",
       label: "E-posta",
-      value: "info@yanginpatlama.com.tr",
+      value: "info@yanginkriminal.com",
       href: "mailto:info@yanginpatlama.com.tr",
     },
     {
@@ -116,6 +126,13 @@ export const APP_CONFIG = {
       icon: "🕐",
       label: "Çalışma Saatleri",
       value: "Pazartesi – Cuma: 09:00 – 18:00",
+    },
+   {
+      id: 5,
+      icon: "📞",
+      label: "Sabit Telefon Hattı",
+      value: "(0212) 245 29 72",
+      href: "tel:+902122452972",
     },
   ],
 
@@ -194,4 +211,83 @@ export const APP_CONFIG = {
       answer: 'Süreç, olayın büyüklüğüne, dosya içeriğine ve laboratuvar analizlerine bağlı olarak değişiklik gösterir. Standart bir dosya üzerinden inceleme ve uzman görüşü raporunun hazırlanması genellikle olay yeri keşfi veya dosya tesliminden itibaren 7 ila 14 iş günü içerisinde tamamlanmaktadır.'
     }
   ] as FAQData[],
+
+   KNOWLEDGEBASEDATA : [
+   {
+    id: 'yangin-kriminali',
+    title: 'Yangın Kriminali Nedir?',
+    description: 'Yangınların çıkış nedenlerini bilimsel yöntemlerle araştıran uzmanlık dalı.',
+    content: 'Yangın kriminali; yangın mahallindeki fiziksel kanıtları, yanma şablonlarını (V-pattern vb.) ve duman izlerini analiz ederek yangının başlangıç noktasını (O-A noktası) ve nedenini belirleyen multi-disipliner bir bilim dalıdır. Kimya, fizik ve mühendislik prensiplerini kullanarak kaza ile kundaklama arasındaki ayrımı yapar.',
+    imageUrl: '/assets/InformationBankImage/yangin(1).jpg',
+    slug: 'yangin-kriminali-nedir'
+  },
+  {
+    id: 'bilirkisi-uzman-farki',
+    title: 'Bilirkişi ile Uzman Arasındaki Fark Nedir?',
+    description: 'Hukuki süreçlerdeki rollerin ve yetki alanlarının temel ayrımı.',
+    content: 'Bilirkişi, mahkeme tarafından atanan ve yargılamaya konu olan teknik konuda görüş bildiren kişidir. Uzman (veya Uzman Görüşü sunan kişi) ise taraflardan birinin talebiyle rapor hazırlayan, teknik derinliği olan kişidir. Bilirkişi raporu mahkeme için doğrudan delil niteliği taşırken, uzman görüşü bu raporu denetleme ve teknik eksikleri ortaya koyma amacı taşır.',
+    imageUrl: '/assets/InformationBankImage/bilirkisiuzmangorusu.png',
+    slug: 'bilirkisi-uzman-farki'
+  },
+  {
+    id: 'inceleme-suresi',
+    title: 'Yangın İncelemesi Ne Kadar Sürer?',
+    description: 'Saha çalışmasından raporlama aşamasına kadar geçen zaman dilimi.',
+    content: 'İnceleme süresi yangının büyüklüğüne göre değişir. Küçük ölçekli konut yangınlarında saha çalışması 2-4 saat sürerken, endüstriyel tesislerde bu süre günleri bulabilir. Numune analizleri ve laboratuvar sonuçlarıyla birlikte nihai teknik raporun hazırlanması genellikle 7 ile 15 iş günü arasındadır.',
+    imageUrl: '/assets/InformationBankImage/yangin(2).jpg',
+    slug: 'yangin-incelemesi-ne-kadar-surer'
+  
+  },
+  {
+    id: 'hizlandirici-tespiti',
+    title: 'Hızlandırıcı Madde Analizi Nasıl Yapılır?',
+    description: 'Kundaklama şüphesinde kullanılan kimyasal tespit yöntemleri.',
+    content: 'Benzin, tiner veya alkol gibi yanıcı sıvıların kullanılıp kullanılmadığını anlamak için zeminden alınan numuneler "Gaz Kromatografisi-Kütle Spektrometresi" (GC-MS) cihazıyla analiz edilir. Bu yöntem, yangın sonrasında kalan mikroskobik düzeydeki hidrokarbon zincirlerini bile tespit edebilir.',
+    imageUrl: '/assets/InformationBankImage/hizlandirici.png',
+    slug: 'hizlandirici-madde-analizi-nasil-yapilir'
+  
+  },
+  {
+    id: 'elektriksel-ark-izleri',
+    title: 'Elektriksel Ark mı Sebep mi Sonuç mu?',
+    description: 'Kısa devrenin yangını mı başlattığı yoksa yangın içinde mi oluştuğu.',
+    content: 'Her kısa devre izi yangının sebebi değildir. "Primer Ark" yangını başlatan olaydır; "Sekonder Ark" ise yangın sırasında kabloların erimesiyle oluşur. Kriminal incelemede mikroskobik analizler sayesinde arkın oksijensiz ortamda (başlangıçta) mı yoksa oksijenli ortamda mı oluştuğu ayırt edilir.',
+    imageUrl: '/assets/InformationBankImage/elektrikselark.png',
+    slug: 'elektriksel-ark-mi-sebep-mi-sonuc-mi'
+
+  },
+  {
+    id: 'flashover-olayi',
+    title: 'Flashover Nedir ve Neden Tehlikelidir?',
+    description: 'Yangının kontrolden çıktığı kritik ani tutuşma evresi.',
+    content: 'Bir oda içerisindeki tüm yanıcı maddelerin yüzey sıcaklıklarının aynı anda tutuşma derecesine ulaşıp odanın komple alevlere teslim olmasıdır. Bu aşamadan sonra içeride canlı kalma ihtimali sıfıra iner ve yapısal hasar dramatik şekilde artar.',
+    imageUrl: '/assets/InformationBankImage/Flashover.jpg',
+    slug: 'flashover-nedir'
+
+  },
+  {
+    id: 'spontan-yanma',
+    title: 'Spontan Yanma Mümkün mü?',
+    description: 'Dış bir ateş kaynağı olmadan yangın çıkma olasılığı.',
+    content: 'Evet, özellikle yağlı bezlerin oksitlenmesi veya biyolojik atıkların ısı üretmesi sonucu dış bir ısı kaynağı olmadan yangın başlayabilir. Endüstriyel mutfaklarda veya depolarda bu durum sıkça görülür ve genellikle kundaklama ile karıştırılır.',
+    imageUrl: '/assets/InformationBankImage/Yangin-Cesitleri-Nelerdir_1.jpg',
+    slug: 'spontan-yanma-mumkun-mu'
+
+  },
+  {
+    id: 'yangin-yukü-hesabi',
+    title: 'Yangın Yükü Analizi Ne İşe Yarar?',
+    description: 'Bir alandaki yanıcı maddelerin toplam enerji potansiyeli.',
+    content: 'Bir yapıda bulunan mobilya, tekstil ve yapı malzemelerinin toplam ısıl değeridir. Kriminal incelemede, yangının yayılma hızının binadaki mevcut yangın yüküyle uyumlu olup olmadığına bakılır. Eğer yayılma hızı yükten çok daha fazlaysa, dışarıdan bir müdahale (hızlandırıcı) şüphesi doğar.',
+    imageUrl: '/assets/InformationBankImage/yangin-yuku.jpg',
+    slug: 'yangin-yuku-analizi-ne-ise-yarar'
+
+  }
+  ] as KnowledgeBaseItem[],
+
+  KNOWLEDGEBASETEXT: {
+    HERO_TITLE: 'Bilgi Bankası',
+    HERO_SUBTITLE: 'Yangın kriminali ve hukuki süreçler hakkında merak ettiğiniz teknik detaylara aşağıdan ulaşabilirsiniz.'
+  }
+
 };

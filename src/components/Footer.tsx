@@ -1,4 +1,4 @@
-import Logo from '../assets/logonavbar.png';
+import Logo from '/assets/logonavbar.png';
 import { APP_CONFIG } from '../constants';
 
 

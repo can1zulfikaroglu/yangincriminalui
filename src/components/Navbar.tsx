@@ -2,7 +2,7 @@ import React from 'react';
 import { APP_CONFIG } from '../constants';
 import Button from './Button';
 import { FaWhatsapp } from 'react-icons/fa';
-import Logo from '../assets/logonavbar.png';
+import Logo from '/assets/logonavbar.png';
 import { useNavigate } from 'react-router-dom';
 
 const Navbar: React.FC = () => {
