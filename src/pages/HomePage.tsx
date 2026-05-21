@@ -39,7 +39,6 @@ const HomePage: React.FC = () => {
                       ${index < 2 ? 'border-b' : ''}`}
                   >
                     <div className="flex items-start gap-4">
-                      <span className="text-red-600 font-black text-2xl opacity-20">{service.id}</span>
                       <div>
                         <h4 className="text-xl font-bold text-slate-800 mb-3">{service.title}</h4>
                         <p className="text-slate-600 leading-relaxed">{service.desc}</p>

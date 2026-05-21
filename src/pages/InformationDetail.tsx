@@ -6,7 +6,6 @@ const knowledgeBaseData = APP_CONFIG.KNOWLEDGEBASEDATA;
 
 function InformationDetail() {
     const { slug } = useParams();
-
     const item = knowledgeBaseData.find((x) => x.slug === slug);
 
     if (!item) {
@@ -36,56 +35,60 @@ function InformationDetail() {
                         <div className="flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider mb-3">
                             <Link
                                 to="/bilgi-bankasi"
-                                className="text-blue-600 hover:text-blue-800 hover:underline transition-colors duration-200"
+                                className="text-[#1a0a08] hover:text-[#3a1a12] hover:underline transition-colors duration-200"
                             >
-                                Bilgi Bankası
+                                {APP_CONFIG.INFORMANTİON_DETAILTEXT.BACK_LINK}
                             </Link>
-
                             <span className="text-gray-300">•</span>
-                            <span className="text-gray-500 font-medium">Detaylı İnceleme</span>
+                            <span className="text-gray-500 font-medium">{APP_CONFIG.INFORMANTİON_DETAILTEXT.DETAIL_REVIEW}</span>
                         </div>
-                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
+                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1a0a08] tracking-tight leading-tight">
                             {item.title}
                         </h1>
-                        <p className="mt-3 text-sm text-gray-400 font-medium">
-                            Detaylı bilgi ve teknik açıklamalar
-                        </p>
                     </header>
                     <section className="mb-10">
-                        <p className="text-lg text-gray-600 font-medium leading-relaxed border-l-4 border-blue-500 pl-4 py-1">
+                        <p className="text-lg text-[#1a0a08] font-medium leading-relaxed border-l-4 border-red-600 pl-4 py-1">
                             {item.description}
                         </p>
                     </section>
-                    <article className="space-y-8 text-gray-700 leading-relaxed text-base md:text-lg">
-                        {item.content ? (
-                            <div className="whitespace-pre-line">{item.content}</div>
+                    <article className="space-y-10 text-gray-700 leading-relaxed text-base md:text-lg">
+                        {item.sections && item.sections.length > 0 ? (
+                            item.sections.map((section, index) => (
+                                <section key={index} className="space-y-4">
+                                    {section.heading && (
+                                        <h2 className="text-xl md:text-2xl font-bold text-[#1a0a08] tracking-tight border-b pb-2 border-gray-100">
+                                            {section.heading}
+                                        </h2>
+                                    )}
+                                    {section.text && (
+                                        <p className="text-gray-600 leading-relaxed">
+                                            {section.text}
+                                        </p>
+                                    )}
+                                    {section.items && section.items.length > 0 && (
+                                        <ul className="space-y-4 pl-2 mt-4">
+                                            {section.items.map((subItem, subIndex) => (
+                                                <li key={subIndex} className="bg-red-100/40 p-5 rounded-xl border border-red-100/60 shadow-sm transition-all duration-300 hover:bg-red-50/60">
+                                                    <strong className="text-[#1a0a08] block text-base md:text-md mb-1.5 font-semibold flex items-start">
+                                                        <span className="text-red-600 mr-2 select-none">•</span>
+                                                        {subItem.title}
+                                                    </strong>
+                                                    <span className="text-gray-600 text-sm md:text-base block pl-4 leading-relaxed">
+                                                        {subItem.desc}
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                    {section.quote && (
+                                        <div className="bg-red-100/40 border-l-4 border-red-500 p-4 rounded-r-xl my-4 text-sm md:text-base text-gray-700 italic">
+                                            {section.quote}
+                                        </div>
+                                    )}
+                                </section>
+                            ))
                         ) : (
-                            <>
-                                <section className="space-y-3">
-                                    <h2 className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight">
-                                        Genel Bakış
-                                    </h2>
-                                    <p className="text-gray-600">
-                                        Bu alan daha sonra detaylı teknik açıklamalar ile doldurulacaktır. İlgili konunun temel prensipleri ve çerçevesi bu başlık altında ele alınır.
-                                    </p>
-                                </section>
-                                <section className="space-y-3">
-                                    <h2 className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight">
-                                        Teknik Değerlendirme
-                                    </h2>
-                                    <p className="text-gray-600">
-                                        Burada ilgili konunun analiz, yöntem ve uygulama detayları yer alacaktır. Altyapı gereksinimleri, performans kriterleri ve operasyonel metrikler bu bölümde listelenecektir.
-                                    </p>
-                                </section>
-                                <section className="space-y-3">
-                                    <h2 className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight">
-                                        Sonuç
-                                    </h2>
-                                    <p className="text-gray-600">
-                                        Bu bölüm sonuç, değerlendirme ve özet bilgileri içerecektir. Geleceğe dönük planlamalar ve çıkarımlar burada özetlenecektir.
-                                    </p>
-                                </section>
-                            </>
+                            <div className="whitespace-pre-line">içerik yüklenemedi bir hata oluştu</div>
                         )}
                     </article>
                 </div>

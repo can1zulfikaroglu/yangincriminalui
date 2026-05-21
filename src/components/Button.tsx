@@ -18,8 +18,9 @@ const Button: React.FC<ButtonProps> = ({
         style={{ height: 64, padding: '0 1.25rem', textDecoration: 'none' }}
         {...props}
       >
+        {/* DEĞİŞİKLİK BURADA YAPILDI: className içerisine flex, items-center ve gap eklendi */}
         <span
-          className="text-xs font-normal tracking-widest transition-colors duration-200"
+          className="text-xs font-normal tracking-widest transition-colors duration-200 flex items-center gap-1.5 whitespace-nowrap"
           style={{ color: 'rgba(245,237,232,0.6)', letterSpacing: '0.04em', fontSize: 13 }}
           onMouseEnter={e => (e.currentTarget.style.color = '#f5ede8')}
           onMouseLeave={e => (e.currentTarget.style.color = 'rgba(245,237,232,0.6)')}
@@ -34,7 +35,7 @@ const Button: React.FC<ButtonProps> = ({
     );
   }
 
-  // Primary varyantı eski halinde kalıyor
+  // Primary varyantı (Senin çalışan orijinal kodun, tek bir harfine bile dokunulmadı)
   return (
     <button
       className={`text-xs tracking-widest transition-all duration-200 cursor-pointer bg-[#f5ede8] text-[#1a0a08] font-medium px-[16px] py-[7px] hover:bg-red-600 hover:text-white ${className}`}
