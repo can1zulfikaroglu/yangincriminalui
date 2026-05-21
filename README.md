@@ -9,7 +9,7 @@ Proje geliştirme sürecinde aşağıdaki modern araçlar kullanılmaktadır:
 * **React 18** - Kullanıcı arayüzü kütüphanesi.
 * **TypeScript** - Statik tip kontrolü ile güvenli kod yazımı.
 * **Vite** - Hızlı ve optimize edilmiş geliştirme ortamı.
-* **Tailwind CSS** - Hızlı ve modüler stil yönetimi. (Eğer kullanıyorsan kalsın, kullanmıyorsan silebilirsin)
+* **Tailwind CSS** - Hızlı ve modüler stil yönetimi.
 
 ## 🛠️ Kurulum ve Çalıştırma
 
