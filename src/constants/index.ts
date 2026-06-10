@@ -70,10 +70,11 @@ export const APP_CONFIG = {
       },
       { id: 3, title: 'Kriminal Laboratuvar İncelemeleri', path: '/istatistikler' },
       { id: 4, title: 'Deprem Afet Yönetimi', path: '/deprem-afet-yonetimi' },
-      {id: 6, title: 'Bilgi Merkezi', path: '/bilgi-merkezi',
+      {
+        id: 6, title: 'Bilgi Merkezi', path: '/bilgi-merkezi',
         subItems: [
           { title: 'Sıkça Sorulan Sorular', path: '/sikca-sorulan-sorular' },
-           { title: 'Bilgi Bankası', path: '/bilgi-bankasi' },
+          { title: 'Bilgi Bankası', path: '/bilgi-bankasi' },
         ]
       },
       { id: 7, title: 'İletişim', path: '/iletisim' },
@@ -109,10 +110,8 @@ export const APP_CONFIG = {
 
   FOOTER_LİNKS: {
     CORPORATE: [
-      { id: 101, title: 'Hakkımızda', path: '/hakkimizda' },
+      { id: 101, title: 'Hakkımızda', path: '/#' },
       { id: 102, title: 'İletişim', path: '/iletisim' },
-      { id: 103, title: 'Blog', path: '/blog' },
-      { id: 104, title: 'Vaka Çalışmaları', path: '/vaka-calismalari' },
     ] as NavItem[],
 
     SERVICES: [
@@ -121,9 +120,9 @@ export const APP_CONFIG = {
     ] as NavItem[],
 
     LEGAL: [
-      { id: 301, title: 'Gizlilik Politikası', path: '/gizlilik-politikasi' },
-      { id: 302, title: 'Kullanım Şartları', path: '/kullanim-sartlari' },
-      { id: 303, title: 'Çerez Politikası', path: '/cerez-politikasi' },
+      { id: 301, title: 'Gizlilik Politikası', path: '/gizlilik-politikasi#gizlilik' },
+      { id: 302, title: 'Kullanım Şartları', path: '/gizlilik-politikasi#kullanimsartlari' },
+      { id: 303, title: 'Çerez Politikası', path: '/gizlilik-politikasi#cerezpolitikasi' },
     ] as NavItem[],
   },
 
@@ -733,6 +732,75 @@ export const APP_CONFIG = {
   INFORMANTİON_DETAILTEXT: {
     BACK_LINK: 'Bilgi Bankası',
     DETAIL_REVIEW: 'Detaylı İnceleme',
-  }
+  },
 
+  LEGAL_DATA: [
+    {
+      id: 'gizlilik-politikasi',
+      title: 'Gizlilik Politikası ve KVKK Aydınlatma Metni',
+      description: 'Yangın Kriminal Platformu kullanıcılarının kişisel verilerinin korunması ve işlenme şartları.',
+      imageUrl: '/assets/LegalImage/privacy.jpg',
+      slug: 'gizlilik',
+      sections: [
+        {
+          heading: "1. Veri Sorumlusunun Kimliği",
+          text: "Yangın Kriminal Platformu olarak, kullanıcılarımızın kişisel verilerinin güvenliği ve gizliliği hususuna azami hassasiyet göstermekteyiz. 6698 sayılı KVKK uyarınca muhatap Veri Sorumlusu İstanbul merkezli platform yönetimimizdir."
+        },
+        {
+          heading: "2. İşlenen Kişisel Verileriniz ve Toplanma Yöntemi",
+          text: "Platformumuzu ziyaretiniz sırasında, tamamen veya kısmen otomatik yollarla (çerezler, log kayıtları) ya da tarafınızca formlar aracılığıyla paylaşılan; Kimlik (Ad, Soyad), İletişim (E-posta, Telefon) ve İşlem Güvenliği (IP adresi, site içi gezinme logları) verileriniz işlenmektedir."
+        },
+        {
+          heading: "3. Kişisel Verilerin İşlenme Amaçları",
+          text: "Toplanan kişisel verileriniz; platform üzerinden sunulan veri/bilgi bankası süreçlerinin yürütülmesi, analiz sistemlerinin geliştirilmesi, bilgi talep formlarına geri dönüş yapılması ve 5651 sayılı Kanun uyarınca siber güvenliğin sağlanması amacıyla işlenmektedir."
+        },
+        {
+          heading: "4. KVKK Uyarınca Haklarınız",
+          text: "Kanun'un 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, verilerin düzeltilmesini ellerinde bulundurma, silinmesini isteme haklarına sahipsiniz. Taleplerinizi bilgi@yanginkriminal.com adresine iletebilirsiniz."
+        }
+      ]
+    },
+    {
+      id: 'kullanim-sartlari',
+      title: 'Kullanım Şartları Sözleşmesi',
+      description: 'Platform üzerindeki verilerin, analiz metodolojilerinin ve arayüzün kullanımına ilişkin kurallar.',
+      imageUrl: '/assets/LegalImage/terms.jpg',
+      slug: 'kullanimsartlari',
+      sections: [
+        {
+          heading: "1. Kabul ve Şartlar",
+          text: "Yangın Kriminal UI platformuna erişim sağlayarak veya platformdaki verileri inceleyerek, işbu kullanım şartlarını tamamen okuduğunuzu, anladığınızı ve kabul ettiğinizi beyan etmiş sayılırsınız."
+        },
+        {
+          heading: "2. Fikri Mülkiyet ve Telif Hakları",
+          text: "Platformda yer alan tüm yangın analizi metodolojileri, rapor şablonları, veri yapıları, marka kimliği, arayüz tasarımları ve kodlar platformun mülkiyetindedir. Yazılı izin alınmaksızın kopyalanamaz, çoğaltılamaz veya ticari amaçla kullanılamaz."
+        },
+        {
+          heading: "3. Sorumluluk Sınırları",
+          text: "Platformda sunulan veriler, bilgi ve analiz amaçlıdır. Adli veya kriminal vakalarda resmi rapor niteliği taşımamaktadır. Bu verilerin kullanımından doğabilecek maddi/manevi zararlardan platform yönetimi sorumlu tutulamaz."
+        }
+      ]
+    },
+    {
+      id: 'cerez-politikasi',
+      title: 'Çerez (Cookie) Politikası',
+      description: 'Kullanıcı deneyimini iyileştirmek ve platform güvenliğini sağlamak amacıyla kullanılan çerezler hakkında bilgilendirme.',
+      imageUrl: '/assets/LegalImage/cookies.jpg',
+      slug: 'cerezpolitikasi',
+      sections: [
+        {
+          heading: "1. Çerez Nedir?",
+          text: "Çerezler, ziyaret ettiğiniz internet siteleri tarafından tarayıcınız aracılığıyla cihazınıza veya ağ sunucusuna depolanan küçük metin dosyalarıdır."
+        },
+        {
+          heading: "2. Kullanım Amaçlarımız",
+          text: "Sitemizde çerezler; kullanıcı deneyimini iyileştirmek, platformun performans optimizasyonunu sağlamak, oturum güvenliğini korumak ve istatistiksel analizler (ziyaretçi trafiği vb.) gerçekleştirmek amacıyla kullanılmaktadır."
+        },
+        {
+          heading: "3. Çerezleri Nasıl Kontrol Edersiniz?",
+          text: "Tarayıcınızın ayarlarını değiştirerek çerezlere ilişkin tercihlerinizi kişiselleştirme hakkına sahipsiniz. Çerezlerin engellenmesi, platformun bazı dinamik özelliklerinin ve grafik ekranlarının stabil çalışmasını engelleyebilir."
+        }
+      ]
+    }
+  ],
 };

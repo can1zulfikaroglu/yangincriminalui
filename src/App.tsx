@@ -4,6 +4,7 @@ import Contact from './pages/Contact';
 import FrequentlyAskedQuestions from './pages/FrequentlyAskedQuestions';
 import InformationBank from './pages/InformationBank';
 import InformationDetail from './pages/InformationDetail';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/sikca-sorulan-sorular" element={<FrequentlyAskedQuestions />} />
         <Route path="/bilgi-bankasi" element={<InformationBank />} />
         <Route path="/bilgi-bankasi/:slug" element={<InformationDetail />} />
+        <Route path="/gizlilik-politikasi" element={<PrivacyPolicy />} />
         
       </Routes>
     </Router>
