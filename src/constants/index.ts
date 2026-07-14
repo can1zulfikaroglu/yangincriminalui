@@ -1420,8 +1420,6 @@ export const APP_CONFIG = {
   description: 'Avrupa Konutları 4 Sitesi ortak kullanım sıcak ve soğuk su hatlarındaki galvanizli çelik boruların mevcut fiziksel durumunu gösteren 6 sayfalık teknik görsel albümdür (EK-1). Saha fotoğraflarında; boru dış yüzeylerinde aktif pas kusmaları, iç yüzeylerde debi kaybına yol açan kireç ve tortu tabakaları, zayıflamış bağlantı noktaları ve geçmişte yapılan lokal kelepçe müdahaleleri yer almaktadır. Bu görseller, sistemin komple revizyon (PP-R/PPRC dönüşümü) gerekliliğine dair hazırlanan teknik mütalaanın ana fiziksel kanıtlarını oluşturmaktadır.',
   date: '12.05.2026'
 }
-
-
     ] as CaseItem[],
   },
 };
