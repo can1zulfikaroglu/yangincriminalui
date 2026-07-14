@@ -1,8 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-// import { APP_CONFIG } from '../constants'; // Eğer bu dosyada kullanmıyorsan silebilirsin
-
 export default function ContactForm() {
-  // 1. Form verilerini tutan state
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -11,15 +8,10 @@ export default function ContactForm() {
     message: "",
     consent: false,
   });
-
-  // 2. Formun gönderim durumunu tutan state (Bunu eklemeyi unutmuştun)
   const [status, setStatus] = useState<null | "sending" | "success" | "error">(null);
-
-  // 3. Input değişikliklerini yakalayan fonksiyon
   function handleChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     const { name, value, type } = e.target;
     
-    // Checkbox için özel kontrol
     const checked = (e.target as HTMLInputElement).checked;
 
     setForm((prev) => ({ 
@@ -27,21 +19,13 @@ export default function ContactForm() {
       [name]: type === "checkbox" ? checked : value 
     }));
   }
-
-  // 4. Form gönderimini yöneten fonksiyon
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!form.consent) return;
-    
-    // Form gönderme durumu
     setStatus("sending");
-    
-    // Örnek başarı simülasyonu (Gerçek API bağlandığında burası değişecek)
     setTimeout(() => setStatus("success"), 1500);
   }
-
   return (
-    // React kuralı: En dışta tek bir kapsayıcı div olmalı. Orijinal tasarımdaki kutu div'ini buraya ekledik.
     <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
       <div className="h-1.5 bg-gradient-to-r from-red-800 to-red-600" />
       

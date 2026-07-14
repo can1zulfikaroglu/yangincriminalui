@@ -42,6 +42,16 @@ interface KnowledgeBaseSection {
   quote?: string;
 }
 
+interface CaseItem {
+  id: string;
+  title: string;
+  category: string;
+  imageUrl: string;
+  images?: string[];
+  description: string;
+  date: string;
+}
+
 export const APP_CONFIG = {
   GLOBAL: {
     TITLE: 'Yangın Kriminal',
@@ -62,19 +72,38 @@ export const APP_CONFIG = {
       {
         id: 2, title: 'Kriminal İncelemeler', path: '/kriminal-incelemeler',
         subItems: [
-          { title: 'Yangın Kriminali', path: '/bilgi-bankasi/yangin-kriminali-nedir' },
-          { title: 'Hızlandırıcı Madde Analizi', path: '/bilgi-bankasi/hizlandirici-madde-analizi-nasil-yapilir' },
-          { title: 'Elektriksel Ark İzleri', path: '/bilgi-bankasi/elektriksel-ark-mi-sebep-mi-sonuc-mi' },
-          { title: 'Flashover Olayı', path: '/bilgi-bankasi/flashover-nedir' },
+          { title: 'Yangın Kriminali', path: '/hizmetler/yangin-mahali-analizi' },
+          { title: 'Elektrik Kaynaklı Yangın Analizi', path: '/hizmetler/elektrik-kaynakli-yangin-analizi' },
+          { title: 'Kimyasal Yangın ve Yanıcı Madde Analizi', path: '/hizmetler/kimyasal-yangin-ve-yanici-madde-analizi' },
+          { title: 'Hızlandırıcı Kullanım Analizi', path: '/hizmetler/hizlandirici-accelerant-kullanim-analizi' },
         ]
       },
-      { id: 3, title: 'Kriminal Laboratuvar İncelemeleri', path: '/istatistikler' },
-      { id: 4, title: 'Deprem Afet Yönetimi', path: '/deprem-afet-yonetimi' },
+      {
+        id: 3, title: 'Kriminal Laboratuvar İncelemeleri', path: '/istatistikler',
+        subItems: [
+          { title: 'Kusur ve Sorumluluk Analizi', path: '/hizmetler/kusur-ve-sorumluluk-analizi' },
+          { title: 'Mevzuat ve Yönetmelik Uygunluk Analizi', path: '/hizmetler/mevzuat-ve-yonetmelik-uygunluk-analizi' },
+          { title: 'Delil Bütünlüğü ve Kriminal Uyum Analizi', path: '/hizmetler/delil-butunlugu-ve-kriminal-uyum-analizi' },
+          { title: 'Adli Belge İnceleme ve Sahtecilik Analizi', path: '/hizmetler/adli-belge-inceleme-ve-sahtecilik-analizi' },
+        ]
+
+      },
+      {
+        id: 4, title: 'Deprem Afet Yönetimi', path: '/deprem-afet-yonetimi',
+        subItems: [
+          { title: 'Deprem Kondisyonu ve Risk Analizi', path: '/hizmetler/deprem-kondisyonu-ve-risk-analizi' },
+          { title: 'Karot Alma ve Zemin Etütü', path: '/hizmetler/karot-alma-ve-zemin-etutu' },
+          { title: 'Deprem Risk Analizi ve Raporlaması', path: '/hizmetler/deprem-risk-analizi-ve-raporlamasi' },
+        ]
+      },
       {
         id: 6, title: 'Bilgi Merkezi', path: '/bilgi-merkezi',
         subItems: [
           { title: 'Sıkça Sorulan Sorular', path: '/sikca-sorulan-sorular' },
           { title: 'Bilgi Bankası', path: '/bilgi-bankasi' },
+          { title: 'Vaka Analizi', path: '/vakalar' },
+
+
         ]
       },
       { id: 7, title: 'İletişim', path: '/iletisim' },
@@ -103,6 +132,8 @@ export const APP_CONFIG = {
     ] as MyService[],
   },
 
+
+
   FOOTER: {
     SLOGAN: 'Her detayında özen, her adımında bir amaç.',
     RIGHTS: 'Yangın Kriminal. Tüm hakları saklıdır.'
@@ -115,8 +146,13 @@ export const APP_CONFIG = {
     ] as NavItem[],
 
     SERVICES: [
-      { id: 201, title: 'Danışmanlık', path: '/danismanlik' },
-      { id: 202, title: 'Analiz', path: '/analiz' },
+      { id: 201, title: 'Yangın Kriminali', path: '/hizmetler/yangin-mahali-analizi' },
+      { id: 202, title: 'Hızlandırıcı Kullanım Analizi', path: '/hizmetler/hizlandirici-accelerant-kullanim-analizi' },
+      { id: 203, title: 'Mevzuat ve Yönetmelik Uygunluk Analizi', path: '/hizmetler/mevzuat-ve-yonetmelik-uygunluk-analizi' },
+      { id: 204, title: 'Delil Bütünlüğü ve Kriminal Uyum Analizi', path: '/hizmetler/delil-butunlugu-ve-kriminal-uyum-analizi' },
+      { id: 205, title: 'Adli Belge İnceleme ve Sahtecilik Analizi', path: '/hizmetler/adli-belge-inceleme-ve-sahtecilik-analizi' },
+
+
     ] as NavItem[],
 
     LEGAL: [
@@ -131,7 +167,7 @@ export const APP_CONFIG = {
       id: 1,
       icon: "📍",
       label: "Adres",
-      value: "Gümüşsuyu Mah. Sıraselviler Cad. Taner Palas apt. No:9 K2 D5 Taksim Beyoğlu İstanbul",
+      value: " Tepeli Yangın Danışmanlık Ticaret A.Ş.\n Gümüşsuyu Mah. Sıraselviler Cad. Taner Palas apt. No:9 K2 D:5 Taksim Beyoğlu İstanbul",
     },
     {
       id: 2,
@@ -803,4 +839,590 @@ export const APP_CONFIG = {
       ]
     }
   ],
+
+  SERVICES_DATA: [
+    {
+      id: 'yangin-mahali-analizi',
+      title: 'Yangın Mahali Analizi',
+      category: 'Kriminal İnceleme',
+      description: 'Yangının çıkış nedenini, odak noktasını ve yayılma seyrini bilimsel yöntemlerle belirleme sürecidir. Uzman ekibimiz, fiziksel ve kimyasal delilleri titizlikle inceleyerek adli raporlama standartlarına uygun sonuçlar üretir.',
+      imageUrl: '/assets/ServicesImage/yanginmahali.jpeg',
+      slug: 'yangin-mahali-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Olay yerine bağlı (Ort. 2-5 Gün)' },
+        { label: 'Raporlama', value: 'Adli ve Resmi Standartlara Uygun' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Geniş Kapsamlı Tanımı ve Analiz Süreçleri",
+          text: "Yangın mahali analizi; meydana gelen bir yangının ardından olay yerinde kalan fiziksel ve kimyasal bulguların, uluslararası kriminalistik standartlara göre incelenmesidir. Uzman kadromuz, yangının kaotik yapısı altındaki gizli ipuçlarını deşifre ederek, adli makamların ve kurumların ihtiyaç duyduğu kesin, bilimsel cevapları üretir."
+        },
+        {
+          heading: "Yapılan İncelemeler ve Süreç",
+          text: "Bir yangın mahallinde gerçekleştirilen saha ve laboratuvar çalışmalarımız şu kritik operasyonel adımlardan oluşmaktadır:",
+          items: [
+            {
+              title: "Odak Noktası Tespiti (Origin Analysis)",
+              desc: "Yangının ilk başladığı bölge (orijin); yanma derinliği, kütle kaybı, yapısal deformasyonlar ve ısı akısı yönü analiz edilerek yüksek hassasiyetle belirlenir."
+            },
+            {
+              title: "Delil Toplama ve Laboratuvar Analizi",
+              desc: "Yangını hızlandırıcı maddelerin (benzin, tiner, alkol, solvent vb.) kalıntılarını saptamak amacıyla olay yerinden karbonize numuneler titizlikle toplanır ve kromatografik yöntemlerle incelenir."
+            },
+            {
+              title: "Sanal Modelleme ve Raporlama",
+              desc: "Elde edilen veriler ışığında yangının yayılma simülasyonu (FDS modellemeleri) yapılarak; yargı mercileri, adli makamlar ve sigorta kurumları için uluslararası standartlarda kriminal rapor hazırlanır."
+            }
+          ]
+        },
+        {
+          heading: "Neden Profesyonel Analiz?",
+          text: "Yangın yerleri, söndürme çalışmaları ve yüksek ısı nedeniyle delillerin en hızlı tahrif olduğu alanlardır. Zaman kaybetmeden yapılacak uzman bir inceleme, hak kayıplarının önüne geçer.",
+          quote: "Özetle; Yangın mahali analizi, küllerin ardındaki gerçeği bilimsel metotlarla aydınlatarak adli süreçlere ve hasar tespitlerine yanıltılamaz, somut kanıtlar sunar."
+        }
+      ]
+    },
+    {
+      id: 'elektrik-kaynakli-yangin-analizi',
+      title: 'Elektrik Kaynaklı Yangın Analizi',
+      category: 'Kriminal İnceleme',
+      description: 'Elektrik tesisatları, cihazlar ve aşırı yüklenmelerden kaynaklanan yangınların kök nedenlerini bilimsel yöntemlerle belirleme sürecidir. Uzman ekibimiz, elektriksel ark, kısa devre ve erime izlerini inceleyerek adli standartlarda raporlar üretir.',
+      imageUrl: '/assets/ServicesImage/elektrik-kaynakli-yanginlar.png',
+      slug: 'elektrik-kaynakli-yangin-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Laboratuvar analizine bağlı (Ort. 3-6 Gün)' },
+        { label: 'Raporlama', value: 'Adli, Resmi ve Sigorta Standartlarına Uygun' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Elektriksel Yangınların Kök Neden Analizi",
+          text: "Elektrik kaynaklı yangın analizi; yangın sonrasında olay yerinde kalan kablolar, sigorta kutuları, şalterler ve elektronik cihazlar üzerindeki elektriksel anomalilerin incelenmesidir. Uzman kadromuz, yangının bir elektrik arızasından mı çıktığını, yoksa yangın ısısı nedeniyle mi elektriksel hasar oluştuğunu (primary vs. secondary arcing) bilimsel olarak ayırt eder."
+        },
+        {
+          heading: "Gerçekleştirilen Teknik İncelemeler ve Süreç",
+          text: "Elektriksel yangın şüphelerinde laboratuvar ve saha ekiplerimiz tarafından yürütülen kritik operasyonel adımlar şunlardır:",
+          items: [
+            {
+              title: "Ark ve Kısa Devre İncelemesi (Arc Mapping)",
+              desc: "Kablolar ve bağlantı noktalarındaki mikroskobik erime incileri (beading) analiz edilerek, arızanın yangından önce mi (yangına sebep olan) yoksa yangın sırasında mı meydana geldiği yüksek hassasiyetle belirlenir."
+            },
+            {
+              title: "Termal ve Aşırı Yük Analizi",
+              desc: "Tesisat üzerindeki gevşek bağlantılar, uygunsuz kablo kesitleri ve aşırı yüklenme kaynaklı ısı artışlarının (omik ısınma) izleri, metalurjik laboratuvar testleri ve mikroskobik incelemelerle taranır."
+            },
+            {
+              title: "Koruma Elemanları ve Cihaz İncelemesi",
+              desc: "Sigortalar, Kaçak Akım Röleleri ve şalterlerin yangın anındaki pozisyonları, açma yapıp yapmadıkları ve görevlerini yerine getirip getirmedikleri teknik otopsi yöntemleriyle raporlanır."
+            }
+          ]
+        },
+        {
+          heading: "Neden Elektriksel Analiz Yapılmalı?",
+          text: "Birçok yangın, gerçek neden bulunamadığında kolayca 'elektrik kontağı' denilerek geçiştirilmektedir. Oysa sigorta rücu süreçlerinde ve adli yargılamalarda, kusurlu ürün veya hatalı işçilik tespiti için bu inceleme hayati önem taşır.",
+          quote: "Özetle; Elektrik kaynaklı yangın analizi, eriyen metallerin ve kömürleşen devrelerin dilini çözerek, adli makamlara ve sigorta kurumlarına yanıltılamaz, teknik ve hukuki kanıtlar sunar."
+        }
+      ]
+    },
+    {
+      id: 'kimyasal-yangin-ve-yanici-madde-analizi',
+      title: 'Kimyasal Yangın ve Yanıcı Madde Analizi',
+      category: 'Kriminal İnceleme',
+      description: 'Kimyasal reaksiyonlar, tehlikeli maddeler ve yanıcı/parlayıcı sıvıların (akseleran) dahil olduğu yangınların kök nedenlerini belirleme sürecidir. Laboratuvar analizlerimizle kundaklama ve endüstriyel kaza ayrımını kesin olarak ortaya koyuyoruz.',
+      imageUrl: '/assets/ServicesImage/kimyasalyangin.jpg',
+      slug: 'kimyasal-yangin-ve-yanici-madde-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Kromatografi analizine bağlı (Ort. 4-7 Gün)' },
+        { label: 'Raporlama', value: 'Adli, Endüstriyel ve Resmi Standartlara Uygun' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Kimyasal ve Endüstriyel Yangınların Kriminalistik Analizi",
+          text: "Kimyasal yangın ve yanıcı madde analizi; endüstriyel tesislerde, depolama alanlarında veya şüpheli yangın mahallerinde kimyasal reaksiyonların ve hızlandırıcı maddelerin rolünü tespit etme sürecidir. Uzman kadromuz, olay yerinden alınan numuneler üzerinde hassas testler gerçekleştirerek; yangının kendiliğinden ısınma (ekzotermik reaksiyon), yanlış depolama veya harici bir parlayıcı madde kullanımı (kundaklama) sonucu çıkıp çıkmadığını bilimsel olarak kanıtlar."
+        },
+        {
+          heading: "Gerçekleştirilen Laboratuvar İncelemeleri ve Süreç",
+          text: "Kimyasal ve parlayıcı madde şüphelerinde uzman ekiplerimiz ve akredite laboratuvar süreçlerimiz şu kritik adımlardan oluşmaktadır:",
+          items: [
+            {
+              title: "Akseleran (Hızlandırıcı) ve Kalıntı Tespiti",
+              desc: "Yangın mahallindeki gözenekli yüzeylerden, ahşap, tekstil ve beton kalıntılarından alınan numuneler; benzin, tiner, gaz yağı veya alkol gibi hidrokarbon bazlı yanıcı maddelerin izlerini saptamak amacıyla GC-MS (Gaz Kromatografisi-Kütle Spektrometrisi) cihazlarıyla analiz edilir."
+            },
+            {
+              title: "Kendiliğinden Yanma ve Kimyasal Uyumluluk Testleri",
+              desc: "Özellikle endüstriyel tesis yangınlarında; depolanan kimyasalların birbirleriyle reaksiyona girme riskleri, nem ve sıcaklık etkisiyle oluşan ekzotermik (ısı veren) bozunmalar ve kendi kendine tutuşma dinamikleri simüle edilerek kök neden saptanır."
+            },
+            {
+              title: "Zehirli Gaz ve Piroliz Ürünleri Analizi",
+              desc: "Yangın esnasında açığa çıkan gazların yayılım rotası ve malzemelerin ısıl bozunma (piroliz) ürünleri incelenerek; yangının patlama ile mi başladığı, yoksa yangın sonrası mı patlama evresine geçildiği teknik olarak raporlanır."
+            }
+          ]
+        },
+        {
+          heading: "Neden Kimyasal ve Akseleran Analizi?",
+          text: "Kundaklama vakalarında suçlular genellikle delilleri yok etmek için yüksek ısılı yanıcılar kullanırlar. Ancak modern kriminalistik yöntemler, küllerin ve karbonize olmuş katmanların altındaki kimyasal mikroskobik izleri (petrol türevlerini) tamamen yok edilemez kilar. Bu tespit adli yargılamanın seyrini doğrudan değiştirir.",
+          quote: "Özetle; Kimyasal yangın ve yanıcı madde analizi, moleküler düzeydeki kanıtları deşifre ederek, adli makamlara, endüstriyel tesislere ve sigorta otoritelerine şüpheye yer bırakmayan bilimsel raporlar sunar."
+        }
+      ]
+    },
+    {
+      id: 'hizlandirici-accelerant-kullanim-analizi',
+      title: 'Hızlandırıcı (Accelerant) Kullanım Analizi',
+      category: 'Kriminal İnceleme',
+      description: 'Yangını başlatmak veya hızlandırmak amacıyla kullanılan parlayıcı ve yanıcı sıvıların (benzin, gaz yağı, tiner, alkol vb.) olay yerindeki kalıntılarını moleküler düzeyde tespit etme ve kundaklama delillerini raporlama sürecidir.',
+      imageUrl: '/assets/ServicesImage/hizlandiricimadde.png',
+      slug: 'hizlandirici-accelerant-kullanim-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Laboratuvar Odaklı (Ort. 2-4 Gün)' },
+        { label: 'Raporlama', value: 'Adli ve Kriminal Standartlara Uygun (Kesin Kanıt)' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Kasıtlı Yangınların (Kundaklama) Maddi Delillerle Tespiti",
+          text: "Hızlandırıcı (Accelerant) kullanım analizi; kundaklama şüphesi taşıyan yangınlarda, olayın kasıtlı bir eylem olup olmadığını ortaya koyan en radikal kriminalistik süreçtir. Yangın suçluları genellikle iz bırakmadıklarını düşünseler de, kullanılan sıvı hızlandırıcılar yüksek ısıda bile tamamen yok olmaz; beton gözeneklerine, taban tahtalarının altına, halı liflerine veya kül katmanlarının derinliklerine nüfuz eder. Uzman ekibimiz, bu gizli hidrokarbon parmak izlerini adli tıp standartlarında açığa çıkarır."
+        },
+        {
+          heading: "Saha Taraması ve Gelişmiş Laboratuvar Metotları",
+          text: "Olay yerinden numune alınmasından mahkemeye sunulacak kesin rapora kadar geçen operasyonel süreç şu teknik adımlardan oluşur:",
+          items: [
+            {
+              title: "Saha Ön Taraması ve Doğru Numune Seçimi",
+              desc: "Fotoiyonizasyon dedektörleri (PID) ve taşınabilir gaz tarama cihazları kullanılarak, sıvı hızlandırıcıların en yoğun olabileceği 'orijin' noktalarındaki gözenekli yüzeyler (ahşap, beton, tekstil kalıntıları) tespit edilir ve hava sızdırmaz özel adli numune torbalarına alınır."
+            },
+            {
+              title: "Headspace ve SPME (Katı Faz Mikroözütleme) Teknikleri",
+              desc: "Laboratuvarda numuneler açılmadan özel sistemlerle ısıtılarak, malzemeye emilmiş olan yanıcı sıvıların buharlaşması (uçucu organik bileşikler) sağlanır. Bu buharlar, SPME lifleri veya aktif karbon filtreler tarafından yakalanarak analiz aşamasına hazırlanır."
+            },
+            {
+              title: "GC-MS ile Hidrokarbon Parmak İzi Eşleştirmesi",
+              desc: "Elde edilen özütler Gaz Kromatografisi-Kütle Spektrometrisi cihazına enjekte edilir. Çıkan grafikler (kromatogramlar), ham petrol türevlerinin ve ticari çözücülerin kütüphane verileriyle eşleştirilerek hızlandırıcının markası ve türü (örn: kurşunsuz benzin, tiner) %100 kesinlikle belirlenir."
+            }
+          ]
+        },
+        {
+          heading: "Neden Hızlandırıcı Analizi Yaptırılmalıdır?",
+          text: "Sigorta şirketleri, kundaklama kanıtlanmadığı sürece hasar tazminatı ödemekle yükümlüdür. Aynı şekilde adli yargılamada bir şüphelinin mahkum edilebilmesi için yangının doğal yollarla değil, harici bir ajanla (hızlandırıcıyla) başlatıldığının bilimsel olarak ispatlanması gerekir. Bu analiz, hukuki sürecin kaderini belirler.",
+          quote: "Özetle; Hızlandırıcı kullanım analizi, yangının kaotik külleri arasında saklanan kimyasal imzaları bularak, kundaklama suçlarını şüpheye yer bırakmayacak şekilde gün yüzüne çıkarır."
+        }
+      ]
+    },
+
+    {
+      id: 'kusur-ve-sorumluluk-analizi',
+      title: 'Kusur ve Sorumluluk Analizi',
+      category: 'Kriminal Laboratuvar İncelemeleri',
+      description: 'Meydana gelen hasar, kaza, çökme veya sistem arızalarında; tasarım, imalat, montaj ya da kullanım aşamalarındaki teknik hataları ve tarafların kusur oranlarını adli mühendislik yöntemleriyle belirleme sürecidir.',
+      imageUrl: '/assets/ServicesImage/kusur.png',
+      slug: 'kusur-ve-sorumluluk-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Vakanın boyutuna bağlı (Ort. 5-10 Gün)' },
+        { label: 'Raporlama', value: 'Adli Mahkemeler ve Sigorta Tahkim Uygunluklu' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Adli Mühendislik ve Kusur Paylaşımı Tespiti",
+          text: "Kusur ve sorumluluk analizi; bir yapıda, endüstriyel tesiste, iş makinesinde veya üretim hattında meydana gelen majör hasarların ardından gerçekleştirilen adli mühendislik (forensic engineering) çalışmasıdır. Uzman kadromuz, olay yerindeki fiziksel yıkımı ve sistem verilerini geriye dönük inceleyerek; olayın bir mücbir sebepten mi, malzeme yorulmasından mı, tasarım hatasından mı yoksa kullanıcı ihmalinden mi kaynaklandığını teknik ve hukuki sorumluluk sınırlarıyla çizer."
+        },
+        {
+          heading: "Kök Neden ve Metalurjik/Mekanik İnceleme Süreci",
+          text: "Sorumluluk zincirindeki kırılma noktasını bulmak amacıyla laboratuvar ve saha ekiplerimiz şu operasyonel adımları izlemektedir:",
+          items: [
+            {
+              title: "Malzeme ve Metalurji Otopsisi (Failure Analysis)",
+              desc: "Kırılan, çatlayan veya deforme olan metal, kompozit ya da betonarme parçalar laboratuvar ortamında elektron mikroskopları (SEM) ile incelenerek; hatanın üretim esnasındaki mikro döküm boşluklarından mı yoksa aşırı yüklemeden mi kaynaklandığı kesinleştirilir."
+            },
+            {
+              title: "Tasarım ve Standartlara Uygunluk Kontrolü",
+              desc: "Sistem veya yapının orijinal projeleri, CAD çizimleri ve statik hesaplamaları; ulusal ve uluslararası (ISO, EN, ASTM) standartlara göre yeniden simüle edilerek tasarım aşamasında bir mühendislik kusuru olup olmadığı denetlenir."
+            },
+            {
+              title: "Bakım, Montaj ve Kullanıcı Protokolleri Analizi",
+              desc: "Sistemin geçmişe dönük bakım günlükleri, SCADA/otomasyon log kayıtları ve montaj kılavuzları taranarak; operatör hataları, ihmal edilen periyodik bakımlar veya yetkisiz müdahaleler kronolojik olarak listelenir ve kusur payı çıkartılır."
+            }
+          ]
+        },
+        {
+          heading: "Neden Kusur ve Sorumluluk Analizi?",
+          text: "Milyonlarca liralık endüstriyel hasarlarda ya da can kayıplı iş kazalarında, taraflar doğal olarak sorumluluğu birbirine atma eğilimindedir. Haklıyı haksızdan ayırmak, sigorta rücu davalarında tazminat haklarını korumak veya ceza mahkemelerinde sanık/müşteki konumunu teknik delillerle savunmak ancak bu bağımsız adli raporla mümkündür.",
+          quote: "Özetle; Kusur ve sorumluluk analizi, karmaşık kazaların ve yapısal kırılmaların arka planındaki teknik ihmalleri deşifre ederek, yargı mercilerine ve sigorta otoritelerine hatasız bir sorumluluk haritası sunar."
+        }
+      ]
+    },
+    {
+      id: 'mevzuat-ve-yonetmelik-uygunluk-analizi',
+      title: 'Mevzuat ve Yönetmelik Uygunluk Analizi',
+      category: 'Kriminal Laboratuvar İncelemeleri',
+      description: 'Meydana gelen olay, kaza veya hasarlar sonrasında; ilgili tesis, yapı ya da ürünlerin ulusal mevzuatlara, İSG yönetmeliklerine ve teknik şartnamelere uygunluğunu denetleyerek yasal sorumluluk sınırlarını belirleme sürecidir.',
+      imageUrl: '/assets/ServicesImage/mevzuat.png',
+      slug: 'mevzuat-ve-yonetmelik-uygunluk-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Dokümantasyon hacmine bağlı (Ort. 4-8 Gün)' },
+        { label: 'Raporlama', value: 'Adli Makamlar, Resmi Kurumlar ve İSG Standartlarına Uygun' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Yasal Mevzuat ve Teknik Standartların Adli Denetimi",
+          text: "Mevzuat ve yönetmelik uygunluk analizi; herhangi bir yangın, iş kazası veya yapısal hasarın ardından, işletmenin ya da sorumluların yasal yükümlülüklerini yerine getirip getirmediğini ortaya koyan hukuki-teknik bir incelemedir. Uzman kadromuz; yürürlükteki kanunları, iş sağlığı ve güvenliği (İSG) yönetmeliklerini, imar mevzuatlarını ve 'Binaların Yangından Korunması Hakkında Yönetmelik' gibi spesifik yasal kodları baz alarak, olay anındaki mevzuat ihlallerini ve gap (uygunsuzluk) analizlerini bilimsel olarak raporlar."
+        },
+        {
+          heading: "Mevzuat Uygunluk Değerlendirmesi ve İnceleme Aşamaları",
+          text: "Yasal sorumlulukların ve teknik ihlallerin tespiti amacıyla uzman ekiplerimiz tarafından yürütülen kronolojik süreç şu adımlardan oluşur:",
+          items: [
+            {
+              title: "Yasal ve Teknik Dokümantasyon Otopsisi (Regulatory Audit)",
+              desc: "İşletmeye veya yapıya ait ruhsatlar, periyodik muayene formları, İSG risk analizleri, acil durum eylem planları ve personel eğitim sertifikaları, olayın gerçekleştiği tarihteki güncel mevzuat yükümlülüklerine göre titizlikle taranır."
+            },
+            {
+              title: "Saha ve Fiziki Şartların Kod Uygunluk Testi (Code Compliance)",
+              desc: "Olay yerindeki fiziki şartlar; yangın kapılarının ölçülerinden kaçış yollarının genişliğine, elektrik panolarının topraklama raporlarından havalandırma kapasitelerine kadar ilgili tüm yönetmelik maddeleri ve uluslararası (TSE, EN, NFPA) standartlarla saha ölçümleri yapılarak karşılaştırılır."
+            },
+            {
+              title: "Nedensellik Bağı ve İhlal Raporlaması (Causality Analysis)",
+              desc: "Saptanan mevzuat veya yönetmelik ihlallerinin, meydana gelen kazaya ya da hasara doğrudan bir etkisi olup olmadığı (nedensellik bağı) adli tıp ve adli mühendislik ilkeleriyle analiz edilerek mahkemelerde delil niteliği taşıyacak resmi rapora dönüştürülür."
+            }
+          ]
+        },
+        {
+          heading: "Neden Mevzuat Uygunluk Analizi?",
+          text: "Bir kazanın veya hasarın meydana gelmiş olması tek başına cezai bir sorumluluk doğurmaz. Asıl belirleyici unsur; kazanın öngörülebilir ve önlenebilir olup olmadığı, yasal mevzuatın emrettiği somut tedbirlerin zamanında alınıp alınmadığıdır. Ceza mahkemelerinde asli/tali kusur durumunun netleşmesi ve sigorta tazminat süreçlerinin rücu hakkı kapsamında yürütülmesi ancak bu bağımsız teknik denetim raporuyla mümkündür.",
+          quote: "Özetle; Mevzuat ve yönetmelik uygunluk analizi, karmaşık yasal maddeler ile teknik gerçekler arasında köprü kurarak, adli süreçlerde tarafların hukuki ve cezai sorumluluk sınırlarını şüpheye yer bırakmadan çizer."
+        }
+      ]
+    },
+    {
+      id: 'delil-butunlugu-ve-kriminal-uyum-analizi',
+      title: 'Delil Bütünlüğü ve Kriminal Uyum Analizi',
+      category: 'Kriminal Laboratuvar İncelemeleri',
+      description: 'Olay yerinden toplanan fiziksel, kimyasal veya dijital delillerin adli standartlara uygunluğunu, delil zinciri prosedürlerini ve tahrifata uğrayıp uğramadıklarını inceleyerek mahkemede hukuki geçerlilik kazanmasını sağlayan analiz sürecidir.',
+      imageUrl: '/assets/ServicesImage/delilbutunlugu.png',
+      slug: 'delil-butunlugu-ve-kriminal-uyum-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Delil hacmine bağlı (Ort. 2-5 Gün)' },
+        { label: 'Raporlama', value: 'Yargıtay ve CMK Standartlarına Tam Uyumlu' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Adli Süreçlerde Delil Zinciri ve Kriminal Uyumun Önemi",
+          text: "Delil bütünlüğü ve kriminal uyum analizi; bir davanın kaderini belirleyen maddi bulguların, olay yerinden mahkeme salonuna kadar geçen süreçte korunduğunu ispatlayan adli tıp ve kriminalistik metodolojisidir. Uzman kadromuz; delillerin toplanma biçimini, paketlenmesini, taşınmasını ve depolanmasını mercek altına alarak; manipülasyon, kontaminasyon (bulaşma) veya usulsüzlük bulunup bulunmadığını teknik ve yasal normlar çerçevesinde doğrular."
+        },
+        {
+          heading: "Delil Güvencesi ve Laboratuvar Doğrulama Süreci",
+          text: "Bulguların ceza ve hukuk mahkemelerinde 'kesin delil' niteliğini koruması amacıyla gerçekleştirilen denetim ve analiz adımları şunlardır:",
+          items: [
+            {
+              title: "Delil Zinciri ve Prosedür Denetimi (Chain of Custody Audit)",
+              desc: "Delilin ilk tespit edildiği andan itibaren el değiştiren tüm aktörlerin, zaman damgalarının ve transfer tutanaklarının kronolojik analizi yapılır. Süreçteki herhangi bir kayıt dışı zaman dilimi veya yetkisiz müdahale açığı raporlanır."
+            },
+            {
+              title: "Fiziki Mühür ve Dijital Hash Doğrulaması",
+              desc: "Fiziksel delillerin özel adli torba barkodları ve mühür bütünlükleri incelenir. Dijital delillerde ise (imajlar, loglar, video kayıtları) verinin ilk günkü haliyle aynı olduğunu kanıtlayan MD5 ve SHA-256 algoritma değerleri (hash) matematiksel olarak doğrulanır."
+            },
+            {
+              title: "CMK ve Adli Geçerlilik Uyumluluk Testi",
+              desc: "Toplanan delillerin Ceza Muhakemesi Kanunu (örn: CMK 134. Madde dijital veri el koyma usulleri) ve uluslararası ISO/IEC 27037 standartlarına uygun olarak elde edilip edilmediği denetlenerek, savunma veya iddia makamı için yasal uygunluk haritası çıkarılır."
+            }
+          ]
+        },
+        {
+          heading: "Neden Delil Bütünlüğü Analizi Yapılmalıdır?",
+          text: "Dünyanın en güçlü kanıtına (parmak izi, DNA, parlayıcı sıvı kalıntısı veya kamera kaydı) sahip olsanız bile, eğer o delilin olay yerinden laboratuvara gelişi adli standartlara uygun olarak belgelenmemişse, mahkemece 'hukuka aykırı delil' sayılarak tamamen reddedilebilir. Karşı tarafın delili karartma veya usulsüz toplama iddialarını çürütmek ancak bu profesyonel uyum analiziyle mümkündür.",
+          quote: "Özetle; Delil bütünlüğü ve kriminal uyum analizi, maddi bulguların yasal zırhıdır. Gerçeği ortaya çıkaran delillerin adli süreçte birer 'hukuki kanıta' dönüşmesini sağlayarak hak kayıplarını mutlak olarak engeller."
+        }
+      ]
+    },
+    {
+      id: 'adli-belge-inceleme-ve-sahtecilik-analizi',
+      title: 'Adli Belge İnceleme ve Sahtecilik Analizi',
+      category: 'Kriminal Laboratuvar İncelemeleri',
+      description: 'Senet, çek, sözleşme, vasiyetname gibi resmi veya özel belgeler üzerindeki imza, yazı, mühür ve tahrifatların laboratuvar ortamında optik, fiziksel ve kimyasal yöntemlerle incelenerek sahtecilik unsurlarının tespit edildiği adli süreçtir.',
+      imageUrl: '/assets/ServicesImage/adlibelge.png',
+      slug: 'adli-belge-inceleme-ve-sahtecilik-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Belge sayısına bağlı (Ort. 2-4 Gün)' },
+        { label: 'Raporlama', value: 'HMK ve CMK Standartlarına Tam Uyumlu Uzman Görüşü' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Yazı, İmza ve Belge İncelemelerinde Bilimsel Yaklaşım",
+          text: "Adli belge inceleme; sahtecilik, dolandırıcılık veya hak sahipliği ihtilaflarında maddi gerçeğin ortaya çıkarılmasını sağlayan en kritik kriminalistik disiplinlerinden biridir. Uzman kadromuz; şüpheli belgeleri, Grafoloji (yazı bilimi) ve adli belge inceleme metodolojilerini kullanarak mikroskobik ve spektral (ışık analizleri) düzeyde mercek altına alır. Amaç, belgenin orijinal olup olmadığını veya üzerinde sonradan bir müdahale yapılıp yapılmadığını kesin verilerle ispatlamaktır."
+        },
+        {
+          heading: "Laboratuvar İnceleme Teknikleri ve Analiz Aşamaları",
+          text: "Belgelerin adli makamlar önünde kesin kanıt niteliği taşıyabilmesi amacıyla laboratuvarımızda gerçekleştirilen temel analiz ve denetim adımları şunlardır:",
+          items: [
+            {
+              title: "Grafometrik İmza ve Yazı Aidiyeti Analizi",
+              desc: "Şüpheli imza ve yazılar; kişinin bilinen samimi (mukayese) imza ve yazılarıyla baskı derecesi, tersim tarzı (başlangıç ve bitiş noktaları), hız, eğim, alışkanlıklar ve kaligrafik özellikler yönünden mikroskobik ortamda karşılaştırılır."
+            },
+            {
+              title: "Tahrifat, Montaj ve Sürşarj Tespiti (VSC Analizi)",
+              desc: "Belge üzerinde kazıma, silme, kimyasal elementlerle yok etme veya sonradan ekleme (sürşarj) yapılıp yapılmadığı farklı dalga boylarındaki ışık kaynakları (UV, IR) altında incelenir. Bu sayede belgenin altına sızdırılmış farklı mürekkepler veya montaj izleri net olarak ortaya çıkarılır."
+            },
+            {
+              title: "Mühür, Kaşe ve Belge Yaşı (Mürekkep) İncelemesi",
+              desc: "Resmi veya özel belgelerde kullanılan mühür/kaşe izlerinin orijinal kalıplarla uyumu, matbaa/yazıcı baskı teknolojileri ve imza-yazı-mühür arasındaki kronolojik kesişme sırası (hangisinin önce basıldığı) incelenerek kronolojik sahtecilikler tespit edilir."
+            }
+          ]
+        },
+        {
+          heading: "Neden Profesyonel Adli Belge İncelemesi Yapılmalıdır?",
+          text: "Ticari ve hukuki ilişkilerde en sık karşılaşılan hak kayıpları; açığa atılan imzanın kötüye kullanılması, senet üzerinde tahrifat (rakam ekleme) veya sahte imza iddialarından kaynaklanır. Mahkeme aşamasında resmi bilirkişi raporlarındaki hatalı değerlendirmelerin önüne geçmek ya da haklılığınızı Hukuk Muhakemeleri Kanunu (HMK 293) kapsamında bilimsel bir mütalaa ile desteklemek ancak bu derinlemesine laboratuvar analiziyle mümkündür.",
+          quote: "Özetle; Yazı ve imza, bireyin fiziksel davranışlarının kağıda dökülmüş eşsiz izleridir. Adli belge inceleme analizi, bu izleri bilimsel yöntemlerle deşifre ederek sahtecilik zırhını deler ve adaletin doğru tecelli etmesini sağlar."
+        }
+      ]
+    },
+    {
+      id: 'deprem-kondisyonu-ve-risk-analizi',
+      title: 'Binanın Deprem Kondisyonu ve Risk Analizi',
+      category: 'Deprem Afet Yönetimi',
+      description: 'Mevcut binaların deprem yükleri altındaki davranışlarını, malzeme kalitesini ve yapısal eleman bütünlüğünü adli ve teknik mühendislik standartlarına uygun olarak inceleyen; yapının deprem risk profilini belirleyen analiz sürecidir.',
+      imageUrl: '/assets/ServicesImage/deprem.jpeg',
+      slug: 'deprem-kondisyonu-ve-risk-analizi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Yapı büyüklüğüne bağlı (Ort. 3-7 Gün)' },
+        { label: 'Raporlama', value: 'Deprem Yönetmeliği ve Adli Standartlara Tam Uyumlu' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Deprem Güvenliğinde Yapısal Kondisyon Analizinin Önemi",
+          text: "Bir yapının deprem karşısındaki direnci, yalnızca projedeki verilerle değil; zaman içinde uğradığı yıpranma, malzeme yaşlanması ve varsa usulsüz müdahalelerle doğrudan ilişkilidir. Uzman mühendis kadromuz; binanın taşıyıcı sistemini, zemin yapısını ve malzeme kalitesini modern tahribatlı/tahribatsız test yöntemleriyle inceleyerek; yürürlükteki Türkiye Bina Deprem Yönetmeliği (TBDY) ve yasal normlar çerçevesinde yapının gerçek güvenlik durumunu raporlar."
+        },
+        {
+          heading: "Laboratuvar ve Saha Testleri ile Risk Doğrulama Süreci",
+          text: "Yapıların olası bir depremde can ve mal güvenliğini koruyup koruyamayacağını tespit etmek amacıyla gerçekleştirilen saha içi denetim ve laboratuvar analiz adımları şunlardır:",
+          items: [
+            {
+              title: "Karot Örneği Alımı ve Beton Dayanım Testleri",
+              desc: "Yapının taşıyıcı kolon ve perdelerinden standartlara uygun hidrolik sistemlerle beton numuneleri (karot) alınır. Yapı laboratuvarımızda gerçekleştirilen basınç testleri ile betonun gerçek basınç dayanımı (MPa) ve kalitesi matematiksel olarak raporlanır."
+            },
+            {
+              title: "Donatı Detay Analizi ve Röntgen Spektrumu",
+              desc: "Taşıyıcı elemanlardaki çelik donatıların (demirlerin) miktarı, çapı, korozyon (paslanma) durumu ve etriye sıklaştırmaları yapı radarları (röntgen cihazları) ile tahribatsız olarak görüntülenir. Projeye uygunluk veya yapısal zafiyet haritası çıkarılır."
+            },
+            {
+              title: "3D Yapısal Modelleme ve Deprem Simülasyonu",
+              desc: "Sahadan elde edilen beton dayanımı, donatı haritası ve zemin etüt verileri gelişmiş mühendislik yazılımlarına aktarılır. Bina dijital ortamda üç boyutlu olarak modellenerek, olası bir deprem senaryosunda hangi noktaların kırılma veya çökme riski taşıdığı simüle edilir."
+            }
+          ]
+        },
+        {
+          heading: "Neden Bina Deprem Kondisyon Analizi Yapılmalıdır?",
+          text: "Gözlemsel olarak sağlam görünen bir bina; gizli korozyon, eksik donatı veya düşük beton kalitesi nedeniyle büyük bir risk barındırıyor olabilir. Alım-satım süreçlerinde hak kayıplarını engellemek, kentsel dönüşüm uyuşmazlıklarında adli makamlara bilimsel dayanak sunmak veya yaşanabilecek afetlerde can güvenliğini garanti altına almak ancak bu profesyonel mühendislik tespitiyle mümkündür.",
+          quote: "Özetle; Deprem kondisyon analizi, yapıların yapısal Check-Up sürecidir. Olası riskleri afet gerçekleşmeden önce tespit ederek, binaların hukuki ve fiziki olarak güvenli kalmasını sağlar."
+        }
+      ]
+    },
+    {
+      id: 'karot-alma-ve-zemin-etutu',
+      title: 'Karot Alma ve Zemin Etütü',
+      category: 'Deprem Afet Yönetimi',
+      description: 'Binaların taşıyıcı sistemlerinden beton numunesi alınması (karot) ve yapının üzerine inşa edildiği toprağın taşıma kapasitesini, sismik davranışını ve risk faktörlerini belirleyen zemin mekaniği çalışmalarının bir arada yürütüldüğü teknik inceleme sürecidir.',
+      imageUrl: '/assets/ServicesImage/karot.png',
+      slug: 'karot-alma-ve-zemin-etutu',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Saha çalışması 1-2 Gün (Laboratuvar dahil Ort. 3-5 Gün)' },
+        { label: 'Raporlama', value: 'TBDY, Çevre ve Şehircilik Bakanlığı ve Adli Normlara Uyumlu' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Beton ve Zemin Parametrelerinin Yapı Güvenliğindeki Rolü",
+          text: "Karot alma ve zemin etütü, bir yapının hem mevcut mukavemetini hem de gelecekteki afetlere karşı duruşunu belirleyen en temel iki zemin ve yapı mühendisliği adımıdır. Sadece üstyapının (betonarme elemanlar) kalitesi değil, o yapının bastığı zeminin deprem dalgalarına vereceği tepki de hayati önem taşır. Uzman jeoloji, jeofizik ve inşaat mühendislerimiz; saha sondajları ve hassas karot kesim ekipmanları kullanarak yapının risk profilini temelden çatıya kadar mikro düzeyde analiz eder."
+        },
+        {
+          heading: "Saha Operasyonları ve Laboratuvar Test Süreçleri",
+          text: "Yapının ve zeminin fiziki durumunu net ve değiştirilemez verilerle ortaya koymak amacıyla laboratuvar ve saha ortamında uygulanan temel operasyonlar şunlardır:",
+          items: [
+            {
+              title: "Profesyonel Karot Kesimi ve Yapısal Güvenlik",
+              desc: "Binanın taşıyıcı elemanlarına zarar vermeyecek doğru noktalardan, özel elmas uçlu karot makineleriyle silindirik beton numuneleri alınır. Alım yapılan boşluklar, yapının taşıyıcı bütünlüğünü korumak amacıyla yüksek mukavemetli yapısal tamir harçlarıyla (grout) hemen doldurulur."
+            },
+            {
+              title: "Saha Sondajı ve Zemin Mekaniği Laboratuvar Analizleri",
+              desc: "Arazide belirli derinliklere sismik sondaj kuyuları açılarak zemin profili çıkarılır ve numuneler toplanır. Akredite laboratuvarımızda gerçekleştirilen elek analizi, Atterberg limitleri ve üç eksenli basınç testleri ile zeminin taşıma kapasitesi, oturma riski ve sıvılaşma potansiyeli matematiksel olarak hesaplanır."
+            },
+            {
+              title: "Sismik Jeofizik Ölçümler (MASW / ReS)",
+              desc: "Yere uygulanan yapay sarsıntılar ve jeofizik cihazlar yardımıyla sismik P ve S dalgalarının hızı ($V_s30$) ölçülür. Bu ölçümler, deprem esnasında zeminin binaya uygulayacağı yükü büyütebilecek gevşek katmanların yerini tam olarak tayin etmemizi sağlar."
+            }
+          ]
+        },
+        {
+          heading: "Neden Karot ve Zemin Etütü Hizmeti Alınmalıdır?",
+          text: "Bir yapının ne kadar beton kalitesine sahip olduğunu veya deprem anında altındaki toprağın bir sıvı gibi davranıp davranmayacağını (zemin sıvılaşması) gözle inceleyerek anlamak imkansızdır. Kentsel dönüşüm başvurularında, binaların hasar tespit süreçlerinde veya mülk alım-satım uyuşmazlıklarında yasal olarak kabul gören, Çevre ve Şehircilik Bakanlığı ile adli makamlarca zorunlu tutulan kesin teknik verileri elde etmenin tek yolu bu iki çalışmanın entegre yürütülmesidir.",
+          quote: "Özetle; Karot ve zemin etütü, yapının kemik yapısını ve bastığı toprağın karakterini ortaya çıkaran bilimsel bir check-up sürecidir. Güvenli bir gelecek, doğru mühendislik verileriyle inşa edilen sağlam zeminlerde yükselir."
+        }
+      ]
+    },
+    {
+      id: 'deprem-risk-analizi-ve-raporlamasi',
+      title: 'Deprem Risk Analizi ve Raporlaması',
+      category: 'Deprem Afet Yönetimi',
+      description: 'Yapının mimari-statik özellikleri, güncel zemin parametreleri ve bölgesel sismik verilerin bir arada simüle edilerek; olası bir deprem senaryosunda binanın görebileceği hasar derecesini ve yasal risk durumunu belirleyen bütüncül mühendislik analizidir.',
+      imageUrl: '/assets/ServicesImage/deprem2.jpg',
+      slug: 'deprem-risk-analizi-ve-raporlamasi',
+      sidebarInfo: [
+        { label: 'Hizmet Süresi', value: 'Bina ölçeğine bağlı (Ort. 4-6 Gün)' },
+        { label: 'Raporlama', value: '6306 Sayılı Kentsel Dönüşüm Kanunu ve TBDY Uyumlu' },
+        { label: 'Kapsam', value: 'Tüm Türkiye' }
+      ],
+      sections: [
+        {
+          heading: "Bütüncül Deprem Risk Analizi ve Güvenlik Matrisi",
+          text: "Deprem risk analizi; sadece betonun kalitesini ölçmekle kalmayan, binanın mimari düzensizliklerini (kısa kolon, yumuşak kat, kütle eksantrisitesi vb.), bulunduğu bölgenin canlı fay hatlarına mesafesini ve zemin-yapı ortak davranışını bütüncül bir matematiksel modelde birleştiren ileri düzey bir mühendislik çalışmasıdır. Uzman ekibimiz, mevcut yapınızın sismik sarsıntılar karşısındaki kırılganlık eğrilerini çıkararak, binanın can güvenliğini tehdit edip etmediğini yasal ve teknik normlar ışığında kesinleştirir."
+        },
+        {
+          heading: "Sismik Değerlendirme ve Risk Tespit Metodolojisi",
+          text: "Mevcut yapının sismik performansını doğrulamak ve yasal mevzuatlara uygun raporlama hazırlamak adına uyguladığımız analitik adımlar şunlardır:",
+          items: [
+            {
+              title: "Bölgesel Sismisite ve En Büyük Yer İvmesi (PGA) Analizi",
+              desc: "Yapının coğrafi koordinatları Türkiye Deprem Tehlike Haritası sistemine işlenir. Bölgedeki aktif fay hatlarının üretebileceği maksimum deprem büyüklükleri ve yapı zeminine ulaşacak En Büyük Yer İvmesi (PGA) değerleri hesaplanarak analiz girdisi oluşturulur."
+            },
+            {
+              title: "6306 Sayılı Kanun Kapsamında Riskli Yapı Tespiti (RYTE)",
+              desc: "Kentsel dönüşüm teşvikleri, yasal muafiyetler veya idari/adli süreçler için Çevre, Şehircilik ve İklim Değişikliği Bakanlığı mevzuatına uygun olarak 'Riskli Yapı Tespit Raporu' hazırlanır. Bu süreç binanın resmi olarak hukuki güvence altına alınmasını veya yenilenmesini sağlar."
+            },
+            {
+              title: "Doğrusal Olmayan (Non-Linear) Yapısal Performans Analizi",
+              desc: "Binanın bilgisayar ortamındaki 3D modeline yapay deprem yükleri etki ettirilerek 'İtme (Pushover) Analizi' gerçekleştirilir. Kolon ve kirişlerin süneklik kapasiteleri, katlar arası yer değiştirmeler hesaplanarak yapının Kesintisiz Kullanım (KK), Can Güvenliği (CG) veya Göçmenin Önlenmesi (GÖ) performans seviyelerinden hangisinde olduğu net olarak tayin edilir."
+            }
+          ]
+        },
+        {
+          heading: "Neden Kapsamlı Deprem Risk Analizi Yaptırılmalıdır?",
+          text: "Deprem risk analizi yaptırmak; sadece bir afet önlemi değil, aynı zamanda mülk sahipleri, şirketler ve hukuki taraflar için bir sorumluluk ve varlık koruma kalkanıdır. Kat malikleri arasındaki kentsel dönüşüm ihtilaflarında, kurumsal şirketlerin iş güvenliği (İSG) denetimlerinde veya ticari gayrimenkul yatırımlarının risk fizibilitesinde yasal mevzuatlara (TBDY) tam uyumlu, mahkemelerde ve resmi kurumlarda geçerli bir risk raporuna sahip olmak, tüm hak kayıplarını ve idari yaptırımları mutlak olarak engeller.",
+          quote: "Özetle; Deprem risk analizi, yapının gelecekteki sismik sınava karşı vereceği yanıtın bugünden yazılan simülasyonudur. Bilimsel verilerle belgelenmiş bir risk raporu, belirsizlikleri ortadan kaldırarak canı ve yatırımları güvence altına alır."
+        }
+      ]
+    }
+  ],
+
+  MY_CASES: {
+    MY_CASES_LIST: [
+      {
+        id: 'kucukcekmece-yangini-analizi',
+        title: 'Küçükçekmece Tekstil Fabrikası Yangın Analizi',
+        category: 'Yangın Kriminalistik',
+        imageUrl: '/assets/CaseImages/kucukcekmece1.png',
+        description: 'Florasan patlamasıyla başlayıp tüplerin infilak etmesiyle büyüyen tekstil fabrikası yangınında; mühre rağmen önlem almayan kiracı Makroser ve mülk sahibi Akit Medya Grubu kısmen kusurlu bulunmuştur.',
+        date: '01.05.2023'
+      },
+      {
+        id: 'dilovasi-kozmetik-fabrikasi-patlama-analizi',
+        title: 'Dilovası Kozmetik Fabrikası Patlaması ve Yangın İncelemesi',
+        category: 'Yangın Kriminalistik',
+        imageUrl: '/assets/CaseImages/dilovasikozmetik2.png',
+        description: 'Kozmetik fabrikasındaki alkol aktarımında statik elektrik veya kontak kaynaklı patlamanın; ex-proof altyapı, havalandırma ve otomatik söndürme eksiklikleri yönünden teknik mekanizma analizidir.',
+        date: '28.11.2025'
+      },
+      {
+        id: 'kozmetik-tesisi-kimyasal-patlama-raporu',
+        title: 'Kozmetik Tesisi Kimyasal Patlama ve Yangın Analizi',
+        category: 'Yangın Kriminalistik',
+        imageUrl: '/assets/CaseImages/kozmetikyangini3.png',
+        description: 'Etil alkol aktarımı sırasında arıza yapan rezistans probunun parlayıcı buharı ateşlemesiyle oluşan deflagrasyon patlaması ve teknik ihmallerin analizidir.',
+        date: '08.11.2025'
+      },
+      {
+        id: 'ikitelli-osb-kimyasal-yangin-analizi',
+        title: 'İkitelli OSB Endüstriyel Kimyasal Yangın Analizi',
+        category: 'Yangın Kriminalistik',
+        imageUrl: '/assets/CaseImages/ikitelliobsyangin4.png',
+        description: 'Kimyasal aktarım motorundaki elektriksel ısınmanın parlayıcı alkol buharını ateşlemesi, IBC tank patlamaları ve hatalı suyla müdahale sonucu 71 iş yerine yayılan yangının kriminal analizidir.',
+        date: '31.08.2021'
+      },
+      {
+        id: 'ikitelli-osb-haksiz-fiil-tazminat-analizi',
+        title: 'İkitelli OSB Kimyasal Yangını Haksız Fiil Tazminat Analizi',
+        category: 'Yangın Kriminalistik',
+        imageUrl: '/assets/CaseImages/tazminatraporu5.png',
+        description: 'Kimyasal fabrikada başlayan yangının sirayet ettiği komşu işletmelerde yol açtığı maddi hasarın, Asliye Hukuk Mahkemesi haksız fiil tazminat davası kapsamında teknik kusur ve sorumluluk analizidir.',
+        date: '13.10.2023'
+      },
+      {
+        id: 'riva-konaklari-villa-yangini-kusur-analizi',
+        title: 'Riva Konakları Villa Yangını Gizli Ayıp ve Kusur Analizi',
+        category: 'Yangın Kriminalistik',
+        imageUrl: '/assets/CaseImages/İlgiliMakamasunulmakuzereuzmangorusumutala6.png',
+        images: [
+          '/assets/CaseImages/İlgiliMakamasunulmakuzereuzmangorusumutala6.png',
+          '/assets/CaseImages/rivafoto6-1.png',
+          '/assets/CaseImages/rivafoto6-2.png',
+          '/assets/CaseImages/rivafoto6-3.png'
+        ],
+        description: 'Beykoz Riva Konakları\'nda triplex villada çıkan yangının, alçıpan arkasındaki gizli elektrik tesisatından kaynaklandığının tespiti; yapısal projelendirme hataları, kaçak akım rölesi eksikliği ve mevzuat çerçevesinde kiracının kusursuzluğunun teknik uzman mütalaası ile ispatıdır.',
+        date: '08.03.2026'
+      },
+      {
+        id: 'louversey-kisrak-ve-tay-degerleme-mütalaasi',
+        title: 'Louversey Kısrak ve Dişi Tayı Soy Kütüğü ve Değerleme Mütalaası',
+        category: 'Veteriner Bilirkişilik & Değerleme',
+        imageUrl: '/assets/CaseImages/karpuz-danismanlik-mutala7.png',
+        description: 'Çorlu Olimpos At Çiftliği\'nde bulunan safkan İngiliz kısrak Louversey ile Angel Blue soyundan gelen dişi tayının pedigri gücü, üreme takvimi ve klinik muayene (taydaki umbilikal fıtık tespiti) bulgularının değerlendirilerek serbest piyasa rayiç değerleri ve zorunlu tasfiye/açık artırma bedellerinin tespiti raporudur.',
+        date: '13.02.2026'
+      },
+      {
+        id: 'eksen-mimarlık-minimal-proje-konkordato-stok-analizi',
+        title: 'Eksen Mimarlık ve Minimal Proje Konkordato Stok Kıymet Takdiri',
+        category: 'Kimya & Yapı Malzemeleri Değerleme',
+        imageUrl: '/assets/CaseImages/konkordato2026-277ESSSrapor8.png',
+        description: 'İstanbul Anadolu 3. Asliye Ticaret Mahkemesi konkordato dosyası kapsamında; Jotun ve Ardex başta olmak üzere boya, yapı kimyasalları ve yalıtım stoklarının yerinde incelenerek fiziki kondisyon tespiti, döviz bazlı ithal girdi maliyetleri ile yaz sezonu mevsimsel talep artışına bağlı %30 oranındaki piyasa değer artışının ve %80 oranındaki likidasyon değerinin hesaplanması raporudur.',
+        date: '17.04.2026'
+      },
+      {
+        id: 'aktan-plastik-makina-konkordato-stok-analizi',
+        title: 'Aktan Plastik Makina Konkordato Stok Kıymet Takdiri ve Analizi',
+        category: 'Kimya & Petrokimya Değerleme',
+        imageUrl: '/assets/CaseImages/konkordatoRAPOR9.png',
+
+        description: 'İstanbul Anadolu 3. Asliye Ticaret Mahkemesi dosyası kapsamında; Zeytinburnu tesislerinde tek kullanımlık plastik tabak üreten firmaya ait PP/PS orijinal ham maddeler, ambalaj malzemeleri, yarı mamul ve mamul stoklarının yerinde incelenerek küresel petrokimya piyasası ve maliyet artışları doğrultusunda 64.7M TL rayiç değer ile %20 iskontolu 51.8M TL likidasyon değerinin tespiti raporudur.',
+        date: '13.04.2026'
+      },
+      {
+        id: 'avrupa-konutlari-4-mekanik-tesisat-korozyon-mutaalasi',
+        title: 'Avrupa Konutları 4 Sitesi Mekanik Tesisat Korozyon ve Revizyon Teknik Mütalaası',
+        category: 'Mekanik Tesisat & Korozyon Analizi',
+        imageUrl: '/assets/CaseImages/mütalaaraporu10.png',
+
+        description: 'Avrupa Konutları 4 Sitesi ortak kullanım sıcak/soğuk su hatlarında kullanılan galvanizli borulardaki korozyon, tortu ve mukavemet kayıplarının incelendiği teknik mütalaadır. Çinko kaplamanın özelliğini yitirmesiyle başlayan elektrokimyasal paslanmanın, 7 bar hidrofor işletme basıncı altında ani delinme ve su baskını riski oluşturduğu; lokal tamirlerin yetersiz kalacağı ve TS EN 806 / KMK 634 standartları uyarınca sistemin komple polimer esaslı (PP-R/PPRC) borularla revizyonunun teknik bir zorunluluk olduğu tespit edilmiştir.',
+        date: '12.05.2026'
+      },
+      {
+  id: 'msc-grup-savunma-sanayi-boya-teknik-gorusu',
+  title: 'MSC Grup Savunma Sanayi Kimyasal Üretim ve Kaplama Sistemleri Teknik Uzman Görüşü',
+  category: 'Kimya & Savunma Sanayi Değerleme',
+  imageUrl: '/assets/CaseImages/savunmasanayiiboyasistemineiliskntalepmutalaa11.png',
+
+  description: 'MSC Grup Teknoloji ve Savunma Sanayi Tic. A.Ş.\'nin askeri hava, kara ve deniz platformlarına yönelik geliştirdiği ileri teknoloji mühimmat, kompozit, yangın geciktirici ve özel polyester macun sistemlerinin kimyasal formülasyon ve Ar-Ge süreçlerinin incelendiği teknik rapordur. TM631 aktif NCAGE/NATO üretici kodu ve AS/EN 9100 havacılık kalitesine sahip, günlük 2.700 kg endüstriyel kapasiteli tesisin; özel polimer formülasyonları, patentli reçete ve kurumsal Ar-Ge birikimiyle 40M - 60M TL bandında operasyonel ve teknik yatırım değeri taşıdığı tespit edilmiştir.',
+  date: '20.05.2026'
+},
+{
+  id: 'avrupa-konutlari-4-mekanik-tesisat-gorsel-eki',
+  title: 'Avrupa Konutları 4 Sitesi Mekanik Tesisat Analizi Görsel Dokümantasyon Eki (EK-1)',
+  category: 'Mekanik Tesisat & Korozyon Analizi',
+  imageUrl: '/assets/CaseImages/YERİNDEİNCELEMEİLEELDEEDİLENGORSELLER12.png',
+  images: [
+    '/assets/CaseImages/YERİNDEİNCELEMEİLEELDEEDİLENGORSELLER12.png',     
+    '/assets/CaseImages/suborusu12-1.png',    
+    '/assets/CaseImages/suborusu12-2.png',    
+    '/assets/CaseImages/suborusu12-3.png',   
+    '/assets/CaseImages/suborusu12-4.png',   
+  ],
+  description: 'Avrupa Konutları 4 Sitesi ortak kullanım sıcak ve soğuk su hatlarındaki galvanizli çelik boruların mevcut fiziksel durumunu gösteren 6 sayfalık teknik görsel albümdür (EK-1). Saha fotoğraflarında; boru dış yüzeylerinde aktif pas kusmaları, iç yüzeylerde debi kaybına yol açan kireç ve tortu tabakaları, zayıflamış bağlantı noktaları ve geçmişte yapılan lokal kelepçe müdahaleleri yer almaktadır. Bu görseller, sistemin komple revizyon (PP-R/PPRC dönüşümü) gerekliliğine dair hazırlanan teknik mütalaanın ana fiziksel kanıtlarını oluşturmaktadır.',
+  date: '12.05.2026'
+}
+
+
+    ] as CaseItem[],
+  },
 };
+

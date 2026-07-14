@@ -1,7 +1,6 @@
 import Logo from '/assets/logonavbar.png';
 import { APP_CONFIG } from '../constants';
 
-
 export default function Footer() {
     return (
         <footer

@@ -112,3 +112,9 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* Prevent Chrome auto-dark mode from forcing the hero title transparent */
+.prevent-auto-dark {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}

@@ -6,7 +6,6 @@ export interface ContactInfoItemProps {
   value: string;
   href?: string;
 }
-
 export default function ContactInfoItem({ icon, label, value, href }: ContactInfoItemProps) {
 const content = (
     <div className="flex items-center gap-4 p-5 rounded-xl bg-white border border-gray-100 hover:border-red-200 hover:shadow-sm transition-all duration-200 group">
@@ -19,7 +18,6 @@ const content = (
       </div>
     </div>
   );
-
   return href ? (
     <a href={href} className="block">{content}</a>
   ) : (

@@ -139,7 +139,6 @@ function Navbar() {
             {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
           </button>
         </div>
-
       </div>
       <div 
         className={`md:hidden bg-[#1a0a08] border-t border-white/10 absolute left-0 w-full z-50 shadow-2xl transition-all duration-300 ease-in-out ${

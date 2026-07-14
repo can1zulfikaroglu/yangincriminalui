@@ -13,8 +13,8 @@ const HomePage: React.FC = () => {
       <main className="flex-1">
         <section className="py-10 bg-white border-b border-gray-100">
           <div className="container mx-auto px-6 text-center">
-            <h2 className="text-red-700 text-sm font-bold uppercase tracking-[0.2em] mb-4">{APP_CONFIG.HOME_PAGE_TEXT.HERO_TITLE1}</h2>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 border-b-4 border-red-900 pb-4 inline-block">
+            <h2 className="text-red-700 text-sm font-bold uppercase tracking-[0.2em] mb-4 prevent-auto-dark">{APP_CONFIG.HOME_PAGE_TEXT.HERO_TITLE1}</h2>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 border-b-4 border-red-900 pb-4 inline-block prevent-auto-dark">
               {APP_CONFIG.HOME_PAGE_TEXT.HERO_TITLE}<br />{APP_CONFIG.HOME_PAGE_TEXT.HERO_TITLE2}
             </h1>
             <p className="max-w-2x2 mx-auto text-slate-600 text-lg leading-relaxed">
